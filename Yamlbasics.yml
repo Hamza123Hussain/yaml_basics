@@ -1,0 +1,98 @@
+language: YAML # ✅ Keys should be lowercase for consistency; also corrected the value casing
+temperature: hot # ✅ Added a space after ':' for readability (YAML best practice)
+servings: 2 # ✅ Numbers should not have quotes unless needed
+time: 2 # ✅ Changed 'Time' → 'time' for consistency (YAML is case-sensitive)
+# this is an inline comment
+
+## Now below we will be making an object in YAML
+recipe_1: # ✅ Changed 'Recipe_1' → 'recipe_1' for consistent key naming
+  base: Black_tea # ✅ Added space after ':' and kept consistent style
+  milk: whole_milk # ✅ Proper indentation (2 spaces is standard)
+
+#Below Will Be Date Types In Yaml
+
+Name: Masala Tea
+Description: 'A Strong Tea With Ginger & Honey'
+
+Brewing_Instructions: |
+  add water
+  add tea 
+  add milk
+  Boil and serve
+
+Brewing_Instructions2: >
+  add water
+  add tea 
+  add milk
+  Boil and serve
+
+cup_per_day: 2
+cup_per_day2: 2.5
+cup_per_day3: 0xFF22FF
+
+is_hot: true
+is_cold: false
+add_salt: no
+add_sugar: yes
+
+sweetner: null
+alternative_milk: ~
+
+morning_brew: 2025-01-15
+local_time: 2025-01-15 08:30:01
+
+spices:
+  - ginger
+  - cloves
+  - black_pepper
+
+spices2: [ginger, cloves, pepper]
+
+chai_categories:
+  - name: Traditional
+    varities:
+      - Masala Chai
+      - Ginger Chai
+      - Cardmon Chai
+  - name: Modern
+    varities:
+      - Vanilla Chai
+      - Chocolate Chai
+
+Masala_chai_recipe:
+  ingredients:
+    tea: black
+    liquid:
+      water: 200ml
+      milk: 200ml
+    spices:
+      ginger: 1_inch
+      cinnamon: 1_Stick
+  preparation:
+    method: simmer
+    duration: 5_minutes
+
+chai_menu:
+  - name: Masala Chai
+    price: 50
+    size: regular
+
+  - name: Ginger Chai
+    price: 100
+    size: regular
+
+default_chai: &default_base
+  tea: black
+  water: 100ml
+  sugar: 1_teaspoon
+
+morning_chai:
+  <<: *default_base
+  milk: 100ml
+
+evening_chai:
+  <<: *default_base
+  milk: 200ml
+
+zip_code: !!str 3131
+count: !!int '313'
